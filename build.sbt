@@ -5,12 +5,9 @@ commonSettings
 
 lazy val wechat = (project in file("."))
   .settings(name := "wechat")
-  .aggregate(
-    wechatCore.jvm,
-    wechatCore.js,
-  )
+  .aggregate(wechatCore.projectRefs *)
 
-lazy val wechatCore = (crossProject(JVMPlatform, JSPlatform) in file("wechat-core"))
+lazy val wechatCore = (projectMatrix in file("wechat-core"))
   .settings(name := "wechat-core")
-
-
+  .jvmPlatform(scalaVersions = Seq(scala.scala3.version))
+  .jsPlatform(scalaVersions = Seq(scala.scala3.version))
